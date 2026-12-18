@@ -1,0 +1,26 @@
+{
+  "resultats": [
+    {
+      "actiu": "http://127.0.0.1:5000/",
+      "criteris": {
+        "A": 0,
+        "E": 5,
+        "H": 0,
+        "U": 0,
+        "V": 3
+      },
+      "estat": "sospita",
+      "evidencies": [
+        1
+      ],
+      "id": "V01",
+      "justificacio": "45.0 punts = 20 × (0.30·5 + 0.25·3 + 0.20·0 + 0.15·0 + 0.10·0). E5 (exposició sense autenticació: afecta totes les pàgines públiques); V3 (vulnerabilitat o configuració insegura: manca una capçalera de seguretat que frena l'XSS); U0 (entrada controlada per l'usuari: no hi ha entrada de l'usuari); A0 (autenticació feble: no hi intervé l'autenticació); H0 (historial d'errors: 0 respostes 5xx d'aquest servei durant l'execució).",
+      "prioritat": "P2",
+      "puntuacio": 45.0,
+      "tipus": "sense_csp",
+      "titol": "Sense capçalera Content-Security-Policy"
+    }
+  ],
+  "sha256_vectors_entrada": "6fbcc0c0326638ed75d21102a3bbe0186a66e2a91a25dbc68c61064ccddb2788",
+  "versio_pesos": "E2-v1"
+}

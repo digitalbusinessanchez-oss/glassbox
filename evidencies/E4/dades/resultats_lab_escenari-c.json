@@ -1,0 +1,46 @@
+{
+  "resultats": [
+    {
+      "actiu": "http://127.0.0.1:5000/js/botiga.js",
+      "criteris": {
+        "A": 0,
+        "E": 5,
+        "H": 0,
+        "U": 4,
+        "V": 3
+      },
+      "estat": "sospita",
+      "evidencies": [
+        10
+      ],
+      "id": "V02",
+      "justificacio": "61.0 punts = 20 × (0.30·5 + 0.25·3 + 0.20·4 + 0.15·0 + 0.10·0). E5 (exposició sense autenticació: l'script es carrega a la web pública); V3 (vulnerabilitat o configuració insegura: patró conegut d'XSS al DOM); U4 (entrada controlada per l'usuari: pinta dades que venen de la base de dades); A0 (autenticació feble: no hi intervé l'autenticació); H0 (historial d'errors: 0 respostes 5xx d'aquest servei durant l'execució).",
+      "prioritat": "P2",
+      "puntuacio": 61.0,
+      "tipus": "sink_innerhtml",
+      "titol": "Pinta dades amb innerHTML"
+    },
+    {
+      "actiu": "http://127.0.0.1:5000/",
+      "criteris": {
+        "A": 0,
+        "E": 5,
+        "H": 0,
+        "U": 0,
+        "V": 1
+      },
+      "estat": "sospita",
+      "evidencies": [
+        1
+      ],
+      "id": "V01",
+      "justificacio": "35.0 punts = 20 × (0.30·5 + 0.25·1 + 0.20·0 + 0.15·0 + 0.10·0). E5 (exposició sense autenticació: es carreguen a cada visita); V1 (vulnerabilitat o configuració insegura: només privacitat (IP i referer a un tercer)); U0 (entrada controlada per l'usuari: no hi ha entrada de l'usuari); A0 (autenticació feble: no hi intervé l'autenticació); H0 (historial d'errors: 0 respostes 5xx d'aquest servei durant l'execució).",
+      "prioritat": "P3",
+      "puntuacio": 35.0,
+      "tipus": "fonts_externes",
+      "titol": "Fonts carregades de Google Fonts"
+    }
+  ],
+  "sha256_vectors_entrada": "411490fee3215c922c6aa0d1b237984f1dbb4209c2efb99852380f466c5b5271",
+  "versio_pesos": "E2-v1"
+}

@@ -1,0 +1,174 @@
+{
+  "data": "2026-12-17T15:48:34+00:00",
+  "mode": "laboratori",
+  "objectiu": "lab",
+  "observacions": {
+    "base_dades": {
+      "escriptura_cataleg": {
+        "estat": 401,
+        "evidencia": 13
+      },
+      "lectura_arrel": {
+        "claus": [],
+        "estat": 401,
+        "evidencia": 12
+      }
+    },
+    "capcaleres_seguretat": {
+      "content-security-policy": "default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; connect-src 'self' http://127.0.0.1:9000 http://127.0.0.1:9099; frame-ancestors 'none'; object-src 'none'",
+      "evidencia": 1,
+      "referrer-policy": null,
+      "strict-transport-security": null,
+      "x-content-type-options": "nosniff",
+      "x-frame-options": null
+    },
+    "config_firebase": {
+      "apiKey_present": true,
+      "authDomain": "demo-glassbox.firebaseapp.com",
+      "databaseURL": "https://demo-glassbox.firebaseio.com",
+      "evidencia": 7,
+      "projectId": "demo-glassbox"
+    },
+    "enllacos_externs": [],
+    "pagines": [
+      {
+        "estat": 200,
+        "evidencia": 1,
+        "url": "http://127.0.0.1:5000/"
+      },
+      {
+        "estat": 200,
+        "evidencia": 4,
+        "url": "http://127.0.0.1:5000/admin.html"
+      }
+    ],
+    "patrons_js": [
+      {
+        "evidencia": 10,
+        "linies": [
+          5
+        ],
+        "patro": "innerhtml",
+        "script": "http://127.0.0.1:5000/js/botiga.js"
+      }
+    ],
+    "recursos_externs": [
+      {
+        "domini": "fonts.googleapis.com",
+        "evidencia": 1,
+        "pagina": "http://127.0.0.1:5000/",
+        "tipus": "full_estil_o_font",
+        "url": "https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap"
+      }
+    ],
+    "rutes_comunes": [
+      {
+        "estat": 404,
+        "evidencia": 2,
+        "igual_que_portada": false,
+        "ruta": "/robots.txt"
+      },
+      {
+        "estat": 404,
+        "evidencia": 3,
+        "igual_que_portada": false,
+        "ruta": "/sitemap.xml"
+      },
+      {
+        "estat": 200,
+        "evidencia": 4,
+        "igual_que_portada": false,
+        "ruta": "/admin.html"
+      },
+      {
+        "estat": 404,
+        "evidencia": 5,
+        "igual_que_portada": false,
+        "ruta": "/admin"
+      },
+      {
+        "estat": 404,
+        "evidencia": 6,
+        "igual_que_portada": false,
+        "ruta": "/login.html"
+      },
+      {
+        "estat": 200,
+        "evidencia": 7,
+        "igual_que_portada": false,
+        "ruta": "/__/firebase/init.json"
+      },
+      {
+        "estat": 404,
+        "evidencia": 8,
+        "igual_que_portada": false,
+        "ruta": "/firebase.json"
+      },
+      {
+        "estat": 404,
+        "evidencia": 9,
+        "igual_que_portada": false,
+        "ruta": "/database.rules.json"
+      }
+    ],
+    "scripts": [
+      "http://127.0.0.1:5000/js/botiga.js",
+      "http://127.0.0.1:5000/js/admin.js"
+    ]
+  },
+  "registre": "evidencies\\lab_escenari-c_20261217-164832.jsonl",
+  "vectors": [
+    {
+      "actiu": "http://127.0.0.1:5000/",
+      "criteris": {
+        "A": 0,
+        "E": 5,
+        "H": 0,
+        "U": 0,
+        "V": 1
+      },
+      "detall": "fonts.googleapis.com",
+      "estat": "sospita",
+      "evidencies": [
+        1
+      ],
+      "id": "V01",
+      "motius": {
+        "A": "no hi intervé l'autenticació",
+        "E": "es carreguen a cada visita",
+        "H": "0 respostes 5xx d'aquest servei durant l'execució",
+        "U": "no hi ha entrada de l'usuari",
+        "V": "només privacitat (IP i referer a un tercer)"
+      },
+      "tipus": "fonts_externes",
+      "titol": "Fonts carregades de Google Fonts"
+    },
+    {
+      "actiu": "http://127.0.0.1:5000/js/botiga.js",
+      "criteris": {
+        "A": 0,
+        "E": 5,
+        "H": 0,
+        "U": 4,
+        "V": 3
+      },
+      "detall": "línies 5",
+      "estat": "sospita",
+      "evidencies": [
+        10
+      ],
+      "id": "V02",
+      "motius": {
+        "A": "no hi intervé l'autenticació",
+        "E": "l'script es carrega a la web pública",
+        "H": "0 respostes 5xx d'aquest servei durant l'execució",
+        "U": "pinta dades que venen de la base de dades",
+        "V": "patró conegut d'XSS al DOM"
+      },
+      "tipus": "sink_innerhtml",
+      "titol": "Pinta dades amb innerHTML"
+    }
+  ],
+  "versio": "0.1",
+  "web": "http://127.0.0.1:5000"
+}

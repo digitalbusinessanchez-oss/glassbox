@@ -1,0 +1,320 @@
+{
+  "data": "2026-12-17T15:48:17+00:00",
+  "mode": "laboratori",
+  "objectiu": "lab",
+  "observacions": {
+    "base_dades": {
+      "escriptura_cataleg": {
+        "estat": 401,
+        "evidencia": 17
+      },
+      "lectura_arrel": {
+        "claus": [
+          "comandes",
+          "config",
+          "productes"
+        ],
+        "estat": 200,
+        "evidencia": 16
+      }
+    },
+    "capcaleres_seguretat": {
+      "content-security-policy": null,
+      "evidencia": 1,
+      "referrer-policy": null,
+      "strict-transport-security": null,
+      "x-content-type-options": null,
+      "x-frame-options": null
+    },
+    "config_firebase": {
+      "apiKey_present": true,
+      "authDomain": "demo-glassbox.firebaseapp.com",
+      "databaseURL": "https://demo-glassbox.firebaseio.com",
+      "evidencia": 7,
+      "projectId": "demo-glassbox"
+    },
+    "enllacos_externs": [
+      {
+        "pagina": "http://127.0.0.1:5000/",
+        "url": "https://social.example.org/jocsmontseny"
+      },
+      {
+        "pagina": "http://127.0.0.1:5000/index.html",
+        "url": "https://social.example.org/jocsmontseny"
+      },
+      {
+        "pagina": "http://127.0.0.1:5000/contacte.html",
+        "url": "https://mapes.example.net/?q=botiga"
+      }
+    ],
+    "pagines": [
+      {
+        "estat": 200,
+        "evidencia": 1,
+        "url": "http://127.0.0.1:5000/"
+      },
+      {
+        "estat": 200,
+        "evidencia": 6,
+        "url": "http://127.0.0.1:5000/login.html"
+      },
+      {
+        "estat": 200,
+        "evidencia": 10,
+        "url": "http://127.0.0.1:5000/index.html"
+      },
+      {
+        "estat": 200,
+        "evidencia": 11,
+        "url": "http://127.0.0.1:5000/cataleg.html"
+      },
+      {
+        "estat": 200,
+        "evidencia": 12,
+        "url": "http://127.0.0.1:5000/contacte.html"
+      }
+    ],
+    "patrons_js": [
+      {
+        "evidencia": 14,
+        "linies": [
+          5
+        ],
+        "patro": "login_contrasenya",
+        "script": "http://127.0.0.1:5000/js/sessio.js"
+      },
+      {
+        "evidencia": 15,
+        "linies": [
+          10
+        ],
+        "patro": "innerhtml",
+        "script": "http://127.0.0.1:5000/js/cataleg.js"
+      }
+    ],
+    "recursos_externs": [
+      {
+        "domini": "imatges.example.org",
+        "evidencia": 1,
+        "pagina": "http://127.0.0.1:5000/",
+        "tipus": "imatge",
+        "url": "https://imatges.example.org/jocs/logo.png"
+      },
+      {
+        "domini": "cdn.example.com",
+        "evidencia": 1,
+        "pagina": "http://127.0.0.1:5000/",
+        "tipus": "imatge",
+        "url": "https://cdn.example.com/jocs/portada.jpg"
+      },
+      {
+        "domini": "imatges.example.org",
+        "evidencia": 10,
+        "pagina": "http://127.0.0.1:5000/index.html",
+        "tipus": "imatge",
+        "url": "https://imatges.example.org/jocs/logo.png"
+      },
+      {
+        "domini": "cdn.example.com",
+        "evidencia": 10,
+        "pagina": "http://127.0.0.1:5000/index.html",
+        "tipus": "imatge",
+        "url": "https://cdn.example.com/jocs/portada.jpg"
+      },
+      {
+        "domini": "imatges.example.org",
+        "evidencia": 11,
+        "pagina": "http://127.0.0.1:5000/cataleg.html",
+        "tipus": "imatge",
+        "url": "https://imatges.example.org/jocs/logo.png"
+      }
+    ],
+    "rutes_comunes": [
+      {
+        "estat": 404,
+        "evidencia": 2,
+        "igual_que_portada": false,
+        "ruta": "/robots.txt"
+      },
+      {
+        "estat": 404,
+        "evidencia": 3,
+        "igual_que_portada": false,
+        "ruta": "/sitemap.xml"
+      },
+      {
+        "estat": 404,
+        "evidencia": 4,
+        "igual_que_portada": false,
+        "ruta": "/admin.html"
+      },
+      {
+        "estat": 404,
+        "evidencia": 5,
+        "igual_que_portada": false,
+        "ruta": "/admin"
+      },
+      {
+        "estat": 200,
+        "evidencia": 6,
+        "igual_que_portada": false,
+        "ruta": "/login.html"
+      },
+      {
+        "estat": 200,
+        "evidencia": 7,
+        "igual_que_portada": false,
+        "ruta": "/__/firebase/init.json"
+      },
+      {
+        "estat": 404,
+        "evidencia": 8,
+        "igual_que_portada": false,
+        "ruta": "/firebase.json"
+      },
+      {
+        "estat": 404,
+        "evidencia": 9,
+        "igual_que_portada": false,
+        "ruta": "/database.rules.json"
+      }
+    ],
+    "scripts": [
+      "http://127.0.0.1:5000/js/comu.js",
+      "http://127.0.0.1:5000/js/sessio.js",
+      "http://127.0.0.1:5000/js/cataleg.js"
+    ]
+  },
+  "registre": "evidencies\\lab_escenari-b_20261217-164813.jsonl",
+  "vectors": [
+    {
+      "actiu": "http://127.0.0.1:5000/",
+      "criteris": {
+        "A": 0,
+        "E": 5,
+        "H": 0,
+        "U": 0,
+        "V": 3
+      },
+      "detall": "la portada no envia CSP",
+      "estat": "sospita",
+      "evidencies": [
+        1
+      ],
+      "id": "V01",
+      "motius": {
+        "A": "no hi intervé l'autenticació",
+        "E": "afecta totes les pàgines públiques",
+        "H": "0 respostes 5xx d'aquest servei durant l'execució",
+        "U": "no hi ha entrada de l'usuari",
+        "V": "manca una capçalera de seguretat que frena l'XSS"
+      },
+      "tipus": "sense_csp",
+      "titol": "Sense capçalera Content-Security-Policy"
+    },
+    {
+      "actiu": "http://127.0.0.1:5000/",
+      "criteris": {
+        "A": 0,
+        "E": 5,
+        "H": 0,
+        "U": 0,
+        "V": 2
+      },
+      "detall": "dominis: cdn.example.com, imatges.example.org",
+      "estat": "sospita",
+      "evidencies": [
+        1,
+        10,
+        11
+      ],
+      "id": "V02",
+      "motius": {
+        "A": "no hi intervé l'autenticació",
+        "E": "es mostren a qualsevol visitant",
+        "H": "0 respostes 5xx d'aquest servei durant l'execució",
+        "U": "no hi ha entrada de l'usuari",
+        "V": "el tercer pot canviar o retirar la imatge"
+      },
+      "tipus": "imatges_externes",
+      "titol": "Imatges enllaçades des de dominis externs"
+    },
+    {
+      "actiu": "http://127.0.0.1:5000/js/sessio.js",
+      "criteris": {
+        "A": 4,
+        "E": 5,
+        "H": 0,
+        "U": 2,
+        "V": 0
+      },
+      "detall": "línies 5",
+      "estat": "sospita",
+      "evidencies": [
+        14
+      ],
+      "id": "V03",
+      "motius": {
+        "A": "un sol factor, exposat a pesca i força bruta",
+        "E": "la pàgina de login és pública",
+        "H": "0 respostes 5xx d'aquest servei durant l'execució",
+        "U": "només hi ha el camp de correu i contrasenya",
+        "V": "cap vulnerabilitat coneguda per si sola"
+      },
+      "tipus": "login_contrasenya",
+      "titol": "Login d'administrador amb correu i contrasenya"
+    },
+    {
+      "actiu": "http://127.0.0.1:5000/js/cataleg.js",
+      "criteris": {
+        "A": 0,
+        "E": 5,
+        "H": 0,
+        "U": 4,
+        "V": 3
+      },
+      "detall": "línies 10",
+      "estat": "sospita",
+      "evidencies": [
+        15
+      ],
+      "id": "V04",
+      "motius": {
+        "A": "no hi intervé l'autenticació",
+        "E": "l'script es carrega a la web pública",
+        "H": "0 respostes 5xx d'aquest servei durant l'execució",
+        "U": "pinta dades que venen de la base de dades",
+        "V": "patró conegut d'XSS al DOM"
+      },
+      "tipus": "sink_innerhtml",
+      "titol": "Pinta dades amb innerHTML"
+    },
+    {
+      "actiu": "/",
+      "criteris": {
+        "A": 5,
+        "E": 5,
+        "H": 0,
+        "U": 0,
+        "V": 4
+      },
+      "detall": "claus visibles: comandes, config, productes",
+      "estat": "sospita",
+      "evidencies": [
+        16
+      ],
+      "id": "V05",
+      "motius": {
+        "A": "no cal cap autenticació",
+        "E": "l'arrel es pot llegir sense credencials",
+        "H": "0 respostes 5xx d'aquest servei durant l'execució",
+        "U": "no hi ha entrada de l'usuari",
+        "V": "regla .read a l'arrel; exposa nodes interns com /admins"
+      },
+      "tipus": "lectura_arrel_anonima",
+      "titol": "Lectura anònima de tota la base de dades"
+    }
+  ],
+  "versio": "0.1",
+  "web": "http://127.0.0.1:5000"
+}

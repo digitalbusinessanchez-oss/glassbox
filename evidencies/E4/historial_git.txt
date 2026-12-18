@@ -1,0 +1,9 @@
+Historial del repositori fins a la llista de referència dels escenaris nous
+(git log --format='%h %ci %s')
+
+e08caf6 2026-12-17 16:40:02 +0100 E4: escenaris nous i llista de referència (abans d'executar GlassBox)
+9118431 2026-12-17 16:36:19 +0100 E4: comprovació dels permisos d'administrador a l'entorn endurit
+a8f755b 2026-12-17 16:36:01 +0100 Estat de l'E3: laboratori, ingesta, puntuació, registre d'evidències i proves
+
+Les evidències d'aquesta carpeta es van generar després, el 17/12/2026 entre les 16:47 i les 16:49 (+0100),
+com indiquen els noms dels registres de dades/ (lab_escenari-b_20261217-164813.jsonl, etc.).

@@ -1,0 +1,108 @@
+{
+  "resultats": [
+    {
+      "actiu": "/",
+      "criteris": {
+        "A": 5,
+        "E": 5,
+        "H": 0,
+        "U": 0,
+        "V": 4
+      },
+      "estat": "sospita",
+      "evidencies": [
+        16
+      ],
+      "id": "V05",
+      "justificacio": "65.0 punts = 20 × (0.30·5 + 0.25·4 + 0.20·0 + 0.15·5 + 0.10·0). E5 (exposició sense autenticació: l'arrel es pot llegir sense credencials); V4 (vulnerabilitat o configuració insegura: regla .read a l'arrel; exposa nodes interns com /admins); U0 (entrada controlada per l'usuari: no hi ha entrada de l'usuari); A5 (autenticació feble: no cal cap autenticació); H0 (historial d'errors: 0 respostes 5xx d'aquest servei durant l'execució).",
+      "prioritat": "P2",
+      "puntuacio": 65.0,
+      "tipus": "lectura_arrel_anonima",
+      "titol": "Lectura anònima de tota la base de dades"
+    },
+    {
+      "actiu": "http://127.0.0.1:5000/js/cataleg.js",
+      "criteris": {
+        "A": 0,
+        "E": 5,
+        "H": 0,
+        "U": 4,
+        "V": 3
+      },
+      "estat": "sospita",
+      "evidencies": [
+        15
+      ],
+      "id": "V04",
+      "justificacio": "61.0 punts = 20 × (0.30·5 + 0.25·3 + 0.20·4 + 0.15·0 + 0.10·0). E5 (exposició sense autenticació: l'script es carrega a la web pública); V3 (vulnerabilitat o configuració insegura: patró conegut d'XSS al DOM); U4 (entrada controlada per l'usuari: pinta dades que venen de la base de dades); A0 (autenticació feble: no hi intervé l'autenticació); H0 (historial d'errors: 0 respostes 5xx d'aquest servei durant l'execució).",
+      "prioritat": "P2",
+      "puntuacio": 61.0,
+      "tipus": "sink_innerhtml",
+      "titol": "Pinta dades amb innerHTML"
+    },
+    {
+      "actiu": "http://127.0.0.1:5000/js/sessio.js",
+      "criteris": {
+        "A": 4,
+        "E": 5,
+        "H": 0,
+        "U": 2,
+        "V": 0
+      },
+      "estat": "sospita",
+      "evidencies": [
+        14
+      ],
+      "id": "V03",
+      "justificacio": "50.0 punts = 20 × (0.30·5 + 0.25·0 + 0.20·2 + 0.15·4 + 0.10·0). E5 (exposició sense autenticació: la pàgina de login és pública); V0 (vulnerabilitat o configuració insegura: cap vulnerabilitat coneguda per si sola); U2 (entrada controlada per l'usuari: només hi ha el camp de correu i contrasenya); A4 (autenticació feble: un sol factor, exposat a pesca i força bruta); H0 (historial d'errors: 0 respostes 5xx d'aquest servei durant l'execució).",
+      "prioritat": "P2",
+      "puntuacio": 50.0,
+      "tipus": "login_contrasenya",
+      "titol": "Login d'administrador amb correu i contrasenya"
+    },
+    {
+      "actiu": "http://127.0.0.1:5000/",
+      "criteris": {
+        "A": 0,
+        "E": 5,
+        "H": 0,
+        "U": 0,
+        "V": 3
+      },
+      "estat": "sospita",
+      "evidencies": [
+        1
+      ],
+      "id": "V01",
+      "justificacio": "45.0 punts = 20 × (0.30·5 + 0.25·3 + 0.20·0 + 0.15·0 + 0.10·0). E5 (exposició sense autenticació: afecta totes les pàgines públiques); V3 (vulnerabilitat o configuració insegura: manca una capçalera de seguretat que frena l'XSS); U0 (entrada controlada per l'usuari: no hi ha entrada de l'usuari); A0 (autenticació feble: no hi intervé l'autenticació); H0 (historial d'errors: 0 respostes 5xx d'aquest servei durant l'execució).",
+      "prioritat": "P2",
+      "puntuacio": 45.0,
+      "tipus": "sense_csp",
+      "titol": "Sense capçalera Content-Security-Policy"
+    },
+    {
+      "actiu": "http://127.0.0.1:5000/",
+      "criteris": {
+        "A": 0,
+        "E": 5,
+        "H": 0,
+        "U": 0,
+        "V": 2
+      },
+      "estat": "sospita",
+      "evidencies": [
+        1,
+        10,
+        11
+      ],
+      "id": "V02",
+      "justificacio": "40.0 punts = 20 × (0.30·5 + 0.25·2 + 0.20·0 + 0.15·0 + 0.10·0). E5 (exposició sense autenticació: es mostren a qualsevol visitant); V2 (vulnerabilitat o configuració insegura: el tercer pot canviar o retirar la imatge); U0 (entrada controlada per l'usuari: no hi ha entrada de l'usuari); A0 (autenticació feble: no hi intervé l'autenticació); H0 (historial d'errors: 0 respostes 5xx d'aquest servei durant l'execució).",
+      "prioritat": "P2",
+      "puntuacio": 40.0,
+      "tipus": "imatges_externes",
+      "titol": "Imatges enllaçades des de dominis externs"
+    }
+  ],
+  "sha256_vectors_entrada": "6904ef0563be025b4165d323fc53e171a506d826d23110cff213f517db9492ea",
+  "versio_pesos": "E2-v1"
+}

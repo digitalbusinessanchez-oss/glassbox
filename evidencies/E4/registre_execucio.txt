@@ -1,0 +1,191 @@
+[1/4] Python i entorn virtual
+
+[2/4] Java 21 portable (Eclipse Temurin)
+[3/4] Firebase CLI (firebase-tools)
+[4/4] Emuladors de Database i UI
+i  database: downloading firebase-database-emulator-v4.11.2.jar...
+Progress: ===================================================================================> (100% of 35MB)
+i  ui: downloading ui-v1.15.0.zip...
+Progress: ====================================================================================> (100% of 4MB)
+
+   ╭────────────────────────────────────────────────────────────────────╮
+   │                                                                    │
+   │                 Update available 15.37.0 → 16.0.0                  │
+   │           To update to the latest version using npm, run           │
+   │                   npm install -g firebase-tools                    │
+   │   For other CLI management options, visit the CLI documentation    │
+   │         (https://firebase.google.com/docs/cli#update-cli)          │
+   │                                                                    │
+   │                                                                    │
+   │                                                                    │
+   ╰────────────────────────────────────────────────────────────────────╯
+Entorn preparat: Python Python 3.14.3, Node v26.13.0, firebase-tools 15.37.0
+Comencen les captures. No toquis l'ordinador fins que surti 'Fet'.
+(.venv)
+PS C:\Users\marcs\glassbox>
+.\lab\arrenca.ps1 endurida -Breu
+Dades de prova (endurida) carregades: HTTP 200
+Laboratori (endurida) a punt: web http://127.0.0.1:5000 · UI http://127.0.0.1:4000
+(.venv)
+PS C:\Users\marcs\glassbox>
+python lab\comprova_permisos.py
+[Permisos] laboratori endurit · usuaris de prova creats a l'emulador d'Auth (contrasenyes aleatòries, no es mo
+stren)
+ CAS  QUI            OPERACIÓ                       ESPERAT  OBTINGUT  RESULTAT
+ P01  anònim         llegir /cataleg                    200       200  OK
+ P02  anònim         llegir /admins                     401       401  OK
+ P03  anònim         crear un producte                  401       401  OK
+ P04  usuari normal  crear un producte                  401       401  OK
+ P05  usuari normal  llegir /admins                     401       401  OK
+ P06  administrador  crear un producte vàlid            200       200  OK
+ P07  administrador  preu negatiu                       401       401  OK
+ P08  administrador  camp que no existeix               401       401  OK
+ P09  administrador  imatge externa                     401       401  OK
+ P10  administrador  esborrar el producte de prova      200       200  OK
+ 10/10 casos com s'esperava · registre: evidencies\permisos_endurida_20261217-164757.jsonl (14 entrades)
+(.venv)
+PS C:\Users\marcs\glassbox>
+.\lab\arrenca.ps1 escenari-b -Breu
+Dades de prova (escenari-b) carregades: HTTP 200
+Laboratori (escenari-b) a punt: web http://127.0.0.1:5000 · UI http://127.0.0.1:4000
+(.venv)
+PS C:\Users\marcs\glassbox>
+python -m glassbox recon lab --etiqueta escenari-b
+[GlassBox] objectiu=lab mode=laboratori web=http://127.0.0.1:5000 ritme=5 peticions/s
+  pàgines: 5 · scripts propis: 3 · recursos externs: 5 · enllaços externs (no demanats): 3
+  base de dades (laboratori): lectura anònima de l'arrel -> 200 · escriptura anònima a /cataleg -> 401
+  vectors sospitosos: 5
+  dataset: sortida\dataset_lab_escenari-b.json (vàlid segons schema/dataset.schema.json)
+  registre: evidencies\lab_escenari-b_20261217-164813.jsonl (17 entrades, últim hash 7aa546852c8ef010...)
+(.venv)
+PS C:\Users\marcs\glassbox>
+python -m glassbox puntua sortida\dataset_lab_escenari-b.json
+PRIOR.  PUNTS  ID   E V U A H  TÍTOL
+P2       65.0  V05  5 4 0 5 0  Lectura anònima de tota la base de dades
+P2       61.0  V04  5 3 4 0 0  Pinta dades amb innerHTML
+P2       50.0  V03  5 0 2 4 0  Login d'administrador amb correu i contrasenya
+P2       45.0  V01  5 3 0 0 0  Sense capçalera Content-Security-Policy
+P2       40.0  V02  5 2 0 0 0  Imatges enllaçades des de dominis externs
+resultats: sortida\resultats_lab_escenari-b.json · pesos E2-v1 · sha256 de l'entrada 6904ef0563be025b...
+(.venv)
+PS C:\Users\marcs\glassbox>
+python -m glassbox valida sortida\resultats_lab_escenari-b.json --config escenari-b
+Configuració escenari-b: 6 vectors esperats
+  encerts (5): imatges_externes, lectura_arrel_anonima, login_contrasenya, sense_csp, sink_innerhtml
+  falsos positius (0): -
+  falsos negatius (1): escriptura_anonima
+(.venv)
+PS C:\Users\marcs\glassbox>
+.\lab\arrenca.ps1 escenari-c -Breu
+Dades de prova (escenari-c) carregades: HTTP 200
+Laboratori (escenari-c) a punt: web http://127.0.0.1:5000 · UI http://127.0.0.1:4000
+(.venv)
+PS C:\Users\marcs\glassbox>
+python -m glassbox recon lab --etiqueta escenari-c
+[GlassBox] objectiu=lab mode=laboratori web=http://127.0.0.1:5000 ritme=5 peticions/s
+  pàgines: 2 · scripts propis: 2 · recursos externs: 1 · enllaços externs (no demanats): 0
+  base de dades (laboratori): lectura anònima de l'arrel -> 401 · escriptura anònima a /cataleg -> 401
+  vectors sospitosos: 2
+  dataset: sortida\dataset_lab_escenari-c.json (vàlid segons schema/dataset.schema.json)
+  registre: evidencies\lab_escenari-c_20261217-164832.jsonl (13 entrades, últim hash 6e0b8eb8a5807877...)
+(.venv)
+PS C:\Users\marcs\glassbox>
+python -m glassbox puntua sortida\dataset_lab_escenari-c.json
+PRIOR.  PUNTS  ID   E V U A H  TÍTOL
+P2       61.0  V02  5 3 4 0 0  Pinta dades amb innerHTML
+P3       35.0  V01  5 1 0 0 0  Fonts carregades de Google Fonts
+resultats: sortida\resultats_lab_escenari-c.json · pesos E2-v1 · sha256 de l'entrada 411490fee3215c92...
+(.venv)
+PS C:\Users\marcs\glassbox>
+python -m glassbox valida sortida\resultats_lab_escenari-c.json --config escenari-c
+Configuració escenari-c: 1 vectors esperats
+  encerts (1): fonts_externes
+  falsos positius (1): sink_innerhtml
+  falsos negatius (0): -
+(.venv)
+PS C:\Users\marcs\glassbox>
+.\lab\arrenca.ps1 escenari-d -Breu
+Dades de prova (escenari-d) carregades: HTTP 200
+Laboratori (escenari-d) a punt: web http://127.0.0.1:5000 · UI http://127.0.0.1:4000
+(.venv)
+PS C:\Users\marcs\glassbox>
+python -m glassbox recon lab --etiqueta escenari-d
+[GlassBox] objectiu=lab mode=laboratori web=http://127.0.0.1:5000 ritme=5 peticions/s
+  pàgines: 2 · scripts propis: 2 · recursos externs: 0 · enllaços externs (no demanats): 1
+  base de dades (laboratori): lectura anònima de l'arrel -> 401 · escriptura anònima a /cataleg -> 401
+  vectors sospitosos: 0
+  dataset: sortida\dataset_lab_escenari-d.json (vàlid segons schema/dataset.schema.json)
+  registre: evidencies\lab_escenari-d_20261217-164849.jsonl (14 entrades, últim hash 6addef7ba93fc378...)
+(.venv)
+PS C:\Users\marcs\glassbox>
+python -m glassbox puntua sortida\dataset_lab_escenari-d.json
+PRIOR.  PUNTS  ID   E V U A H  TÍTOL
+(cap vector sospitós)
+resultats: sortida\resultats_lab_escenari-d.json · pesos E2-v1 · sha256 de l'entrada 4f53cda18c2baa0c...
+(.venv)
+PS C:\Users\marcs\glassbox>
+python -m glassbox valida sortida\resultats_lab_escenari-d.json --config escenari-d
+Configuració escenari-d: 0 vectors esperats
+  encerts (0): -
+  falsos positius (0): -
+  falsos negatius (0): -
+(.venv)
+PS C:\Users\marcs\glassbox>
+python lab\resum_validacio.py
+[Resum] validació a cegues · 7 tipus de vector per escenari
+ ESCENARI     ESPERATS DETECTATS ENCERTS FALSOS+ FALSOS- NEGATIUS OK
+ escenari-b          6         5       5       0       1           1
+ escenari-c          1         2       1       1       0           5
+ escenari-d          0         0       0       0       0           7
+ TOTAL               7         7       6       1       1          13
+ precisió 86% · sensibilitat 86% · decisions correctes 19/21 (90%)
+  - fals negatiu a escenari-b: escriptura_anonima
+  - fals positiu a escenari-c: sink_innerhtml
+(.venv)
+PS C:\Users\marcs\glassbox>
+python -m glassbox verifica evidencies\lab_escenari-b_20261217-164813.jsonl
+Cadena correcta: 17 entrades verificades
+(.venv)
+PS C:\Users\marcs\glassbox>
+python -m glassbox verifica evidencies\permisos_endurida_20261217-164757.jsonl
+Cadena correcta: 14 entrades verificades
+(.venv)
+PS C:\Users\marcs\glassbox>
+python -m pytest -v
+============================================ test session starts ============================================
+platform win32 -- Python 3.14.3, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\marcs\glassbox\.venv\Scripts\python.ex
+e
+cachedir: .pytest_cache
+rootdir: C:\Users\marcs\glassbox
+configfile: pytest.ini
+testpaths: tests
+collected 24 items
+
+tests/test_evidencies.py::test_cadena_correcta PASSED                                                  [  4%]
+tests/test_evidencies.py::test_modificar_una_linia_trenca_la_cadena PASSED                             [  8%]
+tests/test_evidencies.py::test_esborrar_una_linia_trenca_la_cadena PASSED                              [ 12%]
+tests/test_guardia.py::test_url_fora_de_la_llista_blanca_no_es_demana PASSED                           [ 16%]
+tests/test_guardia.py::test_escriptures_bloquejades_en_produccio[POST] PASSED                          [ 20%]
+tests/test_guardia.py::test_escriptures_bloquejades_en_produccio[PUT] PASSED                           [ 25%]
+tests/test_guardia.py::test_escriptures_bloquejades_en_produccio[PATCH] PASSED                         [ 29%]
+tests/test_guardia.py::test_escriptures_bloquejades_en_produccio[DELETE] PASSED                        [ 33%]
+tests/test_guardia.py::test_escriptura_de_laboratori_nomes_contra_local PASSED                         [ 37%]
+tests/test_guardia.py::test_no_segueix_redireccions PASSED                                             [ 41%]
+tests/test_guardia.py::test_ritme_maxim PASSED                                                         [ 45%]
+tests/test_guardia.py::test_els_tokens_no_es_desen_al_registre PASSED                                  [ 50%]
+tests/test_puntuacio.py::test_exemples_de_l_e2 PASSED                                                  [ 54%]
+tests/test_puntuacio.py::test_llindars_de_prioritat[c0-70-P1] PASSED                                   [ 58%]
+tests/test_puntuacio.py::test_llindars_de_prioritat[c1-69-P2] PASSED                                   [ 62%]
+tests/test_puntuacio.py::test_llindars_de_prioritat[c2-40-P2] PASSED                                   [ 66%]
+tests/test_puntuacio.py::test_llindars_de_prioritat[c3-39-P3] PASSED                                   [ 70%]
+tests/test_puntuacio.py::test_criteri_fora_de_rang PASSED                                              [ 75%]
+tests/test_puntuacio.py::test_ordre_esperat_amb_vectors_coneguts PASSED                                [ 79%]
+tests/test_puntuacio.py::test_cada_resultat_porta_justificacio_amb_els_cinc_criteris PASSED            [ 83%]
+tests/test_puntuacio.py::test_determinisme_mateix_input_mateix_output PASSED                           [ 87%]
+tests/test_regles_bd.py::test_regles_obertes PASSED                                                    [ 91%]
+tests/test_regles_bd.py::test_regles_tancades PASSED                                                   [ 95%]
+tests/test_regles_bd.py::test_en_produccio_no_es_proven_les_regles PASSED                              [100%]
+
+============================================ 24 passed in 8.29s =============================================
+
+Fet. Les evidències són a C:\Users\marcs\glassbox\evidencies\E4

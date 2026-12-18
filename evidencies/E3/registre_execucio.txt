@@ -1,0 +1,161 @@
+﻿[1/4] Python i entorn virtual
+
+[2/4] Java 21 portable (Eclipse Temurin)
+[3/4] Firebase CLI (firebase-tools)
+[4/4] Emuladors de Database i UI
+i  database: downloading firebase-database-emulator-v4.11.2.jar...
+Progress: ===================================================================================> (100% of 35MB)
+i  ui: downloading ui-v1.15.0.zip...
+Progress: ====================================================================================> (100% of 4MB)
+Entorn preparat: Python Python 3.14.3, Node v26.13.0, firebase-tools 15.37.0
+Comencen les captures. No toquis l'ordinador fins que surti 'Fet'.
+(.venv)
+PS C:\Users\marcs\glassbox>
+.\lab\arrenca.ps1 vulnerable
+i  emulators: Starting emulators: auth, database, hosting
+i  emulators: Detected demo project ID "demo-glassbox", emulated services will use a demo configuration and attempts to access non-emulated services for this project will fail.
+i  database: Database Emulator logging to database-debug.log
+i  hosting[demo-glassbox]: Serving hosting files from: public-vuln
++  hosting[demo-glassbox]: Local server: http://127.0.0.1:5000
+
+┌─────────────────────────────────────────────────────────────┐
+│ ✔  All emulators ready! It is now safe to connect your app. │
+│ i  View Emulator UI at http://127.0.0.1:4000/               │
+└─────────────────────────────────────────────────────────────┘
+
+┌────────────────┬────────────────┬────────────────────────────────┐
+│ Emulator       │ Host:Port      │ View in Emulator UI            │
+├────────────────┼────────────────┼────────────────────────────────┤
+│ Authentication │ 127.0.0.1:9099 │ http://127.0.0.1:4000/auth     │
+├────────────────┼────────────────┼────────────────────────────────┤
+│ Database       │ 127.0.0.1:9000 │ http://127.0.0.1:4000/database │
+├────────────────┼────────────────┼────────────────────────────────┤
+│ Hosting        │ 127.0.0.1:5000 │ n/a                            │
+└────────────────┴────────────────┴────────────────────────────────┘
+  Emulator Hub host: 127.0.0.1 port: 4400
+  Other reserved ports: 4500
+
+Issues? Report them at https://github.com/firebase/firebase-tools/issues and attach the *-debug.log files.
+
+Dades de prova (vulnerable) carregades: HTTP 200
+Laboratori (vulnerable) a punt: web http://127.0.0.1:5000 · UI http://127.0.0.1:4000
+(.venv)
+PS C:\Users\marcs\glassbox>
+python -m glassbox recon lab --etiqueta vulnerable
+[GlassBox] objectiu=lab mode=laboratori web=http://127.0.0.1:5000 ritme=5 peticions/s
+  pàgines: 2 · scripts propis: 2 · recursos externs: 2 · enllaços externs (no demanats): 1
+  base de dades (laboratori): lectura anònima de l'arrel -> 200 · escriptura anònima a /cataleg -> 200
+  vectors sospitosos: 7
+  dataset: sortida\dataset_lab_vulnerable.json (vàlid segons schema/dataset.schema.json)
+  registre: evidencies\lab_vulnerable_20261124-122643.jsonl (14 entrades, últim hash ac89077dad8d8349...)
+(.venv)
+PS C:\Users\marcs\glassbox>
+python -m glassbox puntua sortida\dataset_lab_vulnerable.json
+PRIOR.  PUNTS  ID   E V U A H  TÍTOL
+P1       90.0  V07  5 5 5 5 0  Escriptura anònima a /cataleg
+P2       65.0  V06  5 4 0 5 0  Lectura anònima de tota la base de dades
+P2       61.0  V04  5 3 4 0 0  Pinta dades amb innerHTML
+P2       50.0  V05  5 0 2 4 0  Login d'administrador amb correu i contrasenya
+P2       45.0  V01  5 3 0 0 0  Sense capçalera Content-Security-Policy
+P2       40.0  V02  5 2 0 0 0  Imatges enllaçades des de dominis externs
+P3       35.0  V03  5 1 0 0 0  Fonts carregades de Google Fonts
+resultats: sortida\resultats_lab_vulnerable.json · pesos E2-v1 · sha256 de l'entrada 3c51cce54fa3fefb...
+(.venv)
+PS C:\Users\marcs\glassbox>
+(Get-FileHash sortida\resultats_lab_vulnerable.json -Algorithm SHA256).Hash
+C4260B01071B152466BB0CD29406D9F2E4593D71A032C63F9BFF440DE8FE26D1
+(.venv)
+PS C:\Users\marcs\glassbox>
+python -m glassbox puntua sortida\dataset_lab_vulnerable.json | Out-Null
+(.venv)
+PS C:\Users\marcs\glassbox>
+(Get-FileHash sortida\resultats_lab_vulnerable.json -Algorithm SHA256).Hash
+C4260B01071B152466BB0CD29406D9F2E4593D71A032C63F9BFF440DE8FE26D1
+(.venv)
+PS C:\Users\marcs\glassbox>
+python -m glassbox valida sortida\resultats_lab_vulnerable.json --config vulnerable
+Configuració vulnerable: 7 vectors esperats
+  encerts (7): escriptura_anonima, fonts_externes, imatges_externes, lectura_arrel_anonima, login_contrasenya,
+ sense_csp, sink_innerhtml
+  falsos positius (0): -
+  falsos negatius (0): -
+(.venv)
+PS C:\Users\marcs\glassbox>
+.\lab\arrenca.ps1 endurida -Breu
+Dades de prova (endurida) carregades: HTTP 200
+Laboratori (endurida) a punt: web http://127.0.0.1:5000 · UI http://127.0.0.1:4000
+(.venv)
+PS C:\Users\marcs\glassbox>
+python -m glassbox recon lab --etiqueta endurida
+[GlassBox] objectiu=lab mode=laboratori web=http://127.0.0.1:5000 ritme=5 peticions/s
+  pàgines: 2 · scripts propis: 2 · recursos externs: 0 · enllaços externs (no demanats): 1
+  base de dades (laboratori): lectura anònima de l'arrel -> 401 · escriptura anònima a /cataleg -> 401
+  vectors sospitosos: 0
+  dataset: sortida\dataset_lab_endurida.json (vàlid segons schema/dataset.schema.json)
+  registre: evidencies\lab_endurida_20261124-122659.jsonl (13 entrades, últim hash 565bcc453b3f0ace...)
+(.venv)
+PS C:\Users\marcs\glassbox>
+python -m glassbox puntua sortida\dataset_lab_endurida.json
+PRIOR.  PUNTS  ID   E V U A H  TÍTOL
+(cap vector sospitós)
+resultats: sortida\resultats_lab_endurida.json · pesos E2-v1 · sha256 de l'entrada 4f53cda18c2baa0c...
+(.venv)
+PS C:\Users\marcs\glassbox>
+python -m glassbox valida sortida\resultats_lab_endurida.json --config endurida
+Configuració endurida: 0 vectors esperats
+  encerts (0): -
+  falsos positius (0): -
+  falsos negatius (0): -
+(.venv)
+PS C:\Users\marcs\glassbox>
+python -m glassbox verifica evidencies\lab_vulnerable_20261124-122643.jsonl
+Cadena correcta: 14 entrades verificades
+(.venv)
+PS C:\Users\marcs\glassbox>
+Copy-Item evidencies\lab_vulnerable_20261124-122643.jsonl evidencies\copia_manipulada.jsonl
+(.venv)
+PS C:\Users\marcs\glassbox>
+$l = Get-Content -Encoding UTF8 evidencies\copia_manipulada.jsonl; $l[2] = $l[2].Replace('"estat":404', '"estat":200'); [IO.File]::WriteAllLines("$PWD\evidencies\copia_manipulada.jsonl", $l)
+(.venv)
+PS C:\Users\marcs\glassbox>
+python -m glassbox verifica evidencies\copia_manipulada.jsonl
+CADENA TRENCADA a la línia 3
+(.venv)
+PS C:\Users\marcs\glassbox>
+python -m pytest -v
+============================================ test session starts ============================================
+platform win32 -- Python 3.14.3, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\marcs\glassbox\.venv\Scripts\python.ex
+e
+cachedir: .pytest_cache
+rootdir: C:\Users\marcs\glassbox
+configfile: pytest.ini
+testpaths: tests
+collected 23 items
+
+tests/test_evidencies.py::test_cadena_correcta PASSED                                                  [  4%]
+tests/test_evidencies.py::test_modificar_una_linia_trenca_la_cadena PASSED                             [  8%]
+tests/test_evidencies.py::test_esborrar_una_linia_trenca_la_cadena PASSED                              [ 13%]
+tests/test_guardia.py::test_url_fora_de_la_llista_blanca_no_es_demana PASSED                           [ 17%]
+tests/test_guardia.py::test_escriptures_bloquejades_en_produccio[POST] PASSED                          [ 21%]
+tests/test_guardia.py::test_escriptures_bloquejades_en_produccio[PUT] PASSED                           [ 26%]
+tests/test_guardia.py::test_escriptures_bloquejades_en_produccio[PATCH] PASSED                         [ 30%]
+tests/test_guardia.py::test_escriptures_bloquejades_en_produccio[DELETE] PASSED                        [ 34%]
+tests/test_guardia.py::test_escriptura_de_laboratori_nomes_contra_local PASSED                         [ 39%]
+tests/test_guardia.py::test_no_segueix_redireccions PASSED                                             [ 43%]
+tests/test_guardia.py::test_ritme_maxim PASSED                                                         [ 47%]
+tests/test_puntuacio.py::test_exemples_de_l_e2 PASSED                                                  [ 52%]
+tests/test_puntuacio.py::test_llindars_de_prioritat[c0-70-P1] PASSED                                   [ 56%]
+tests/test_puntuacio.py::test_llindars_de_prioritat[c1-69-P2] PASSED                                   [ 60%]
+tests/test_puntuacio.py::test_llindars_de_prioritat[c2-40-P2] PASSED                                   [ 65%]
+tests/test_puntuacio.py::test_llindars_de_prioritat[c3-39-P3] PASSED                                   [ 69%]
+tests/test_puntuacio.py::test_criteri_fora_de_rang PASSED                                              [ 73%]
+tests/test_puntuacio.py::test_ordre_esperat_amb_vectors_coneguts PASSED                                [ 78%]
+tests/test_puntuacio.py::test_cada_resultat_porta_justificacio_amb_els_cinc_criteris PASSED            [ 82%]
+tests/test_puntuacio.py::test_determinisme_mateix_input_mateix_output PASSED                           [ 86%]
+tests/test_regles_bd.py::test_regles_obertes PASSED                                                    [ 91%]
+tests/test_regles_bd.py::test_regles_tancades PASSED                                                   [ 95%]
+tests/test_regles_bd.py::test_en_produccio_no_es_proven_les_regles PASSED                              [100%]
+
+============================================ 23 passed in 7.40s =============================================
+
+Fet. Les captures són a C:\Users\marcs\glassbox\captures

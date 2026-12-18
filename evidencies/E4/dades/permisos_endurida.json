@@ -1,0 +1,107 @@
+{
+  "registre": "evidencies\\permisos_endurida_20261217-164757.jsonl",
+  "correctes": 10,
+  "total": 10,
+  "casos": [
+    {
+      "cas": "P01",
+      "qui": "anònim",
+      "operacio": "GET /cataleg",
+      "descripcio": "llegir /cataleg",
+      "esperat": 200,
+      "obtingut": 200,
+      "correcte": true,
+      "evidencia": 4
+    },
+    {
+      "cas": "P02",
+      "qui": "anònim",
+      "operacio": "GET /admins",
+      "descripcio": "llegir /admins",
+      "esperat": 401,
+      "obtingut": 401,
+      "correcte": true,
+      "evidencia": 5
+    },
+    {
+      "cas": "P03",
+      "qui": "anònim",
+      "operacio": "PUT /cataleg/prova_permisos",
+      "descripcio": "crear un producte",
+      "esperat": 401,
+      "obtingut": 401,
+      "correcte": true,
+      "evidencia": 6
+    },
+    {
+      "cas": "P04",
+      "qui": "usuari normal",
+      "operacio": "PUT /cataleg/prova_permisos",
+      "descripcio": "crear un producte",
+      "esperat": 401,
+      "obtingut": 401,
+      "correcte": true,
+      "evidencia": 7
+    },
+    {
+      "cas": "P05",
+      "qui": "usuari normal",
+      "operacio": "GET /admins",
+      "descripcio": "llegir /admins",
+      "esperat": 401,
+      "obtingut": 401,
+      "correcte": true,
+      "evidencia": 8
+    },
+    {
+      "cas": "P06",
+      "qui": "administrador",
+      "operacio": "PUT /cataleg/prova_permisos",
+      "descripcio": "crear un producte vàlid",
+      "esperat": 200,
+      "obtingut": 200,
+      "correcte": true,
+      "evidencia": 9
+    },
+    {
+      "cas": "P07",
+      "qui": "administrador",
+      "operacio": "PUT /cataleg/prova_preu",
+      "descripcio": "preu negatiu",
+      "esperat": 401,
+      "obtingut": 401,
+      "correcte": true,
+      "evidencia": 10
+    },
+    {
+      "cas": "P08",
+      "qui": "administrador",
+      "operacio": "PUT /cataleg/prova_camp",
+      "descripcio": "camp que no existeix",
+      "esperat": 401,
+      "obtingut": 401,
+      "correcte": true,
+      "evidencia": 11
+    },
+    {
+      "cas": "P09",
+      "qui": "administrador",
+      "operacio": "PUT /cataleg/prova_imatge",
+      "descripcio": "imatge externa",
+      "esperat": 401,
+      "obtingut": 401,
+      "correcte": true,
+      "evidencia": 12
+    },
+    {
+      "cas": "P10",
+      "qui": "administrador",
+      "operacio": "DELETE /cataleg/prova_permisos",
+      "descripcio": "esborrar el producte de prova",
+      "esperat": 200,
+      "obtingut": 200,
+      "correcte": true,
+      "evidencia": 13
+    }
+  ]
+}

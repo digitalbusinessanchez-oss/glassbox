@@ -1,0 +1,45 @@
+{
+  "escenaris": [
+    {
+      "escenari": "escenari-b",
+      "esperats": 6,
+      "detectats": 5,
+      "encerts": 5,
+      "falsos_positius": 0,
+      "falsos_negatius": 1,
+      "negatius_correctes": 1
+    },
+    {
+      "escenari": "escenari-c",
+      "esperats": 1,
+      "detectats": 2,
+      "encerts": 1,
+      "falsos_positius": 1,
+      "falsos_negatius": 0,
+      "negatius_correctes": 5
+    },
+    {
+      "escenari": "escenari-d",
+      "esperats": 0,
+      "detectats": 0,
+      "encerts": 0,
+      "falsos_positius": 0,
+      "falsos_negatius": 0,
+      "negatius_correctes": 7
+    }
+  ],
+  "total": {
+    "tp": 6,
+    "fp": 1,
+    "fn": 1,
+    "tn": 13
+  },
+  "precisio": 0.857,
+  "sensibilitat": 0.857,
+  "decisions_correctes": 19,
+  "decisions": 21,
+  "errors": [
+    "fals negatiu a escenari-b: escriptura_anonima",
+    "fals positiu a escenari-c: sink_innerhtml"
+  ]
+}

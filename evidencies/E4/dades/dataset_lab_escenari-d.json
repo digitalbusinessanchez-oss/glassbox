@@ -1,0 +1,111 @@
+{
+  "data": "2026-12-17T15:48:51+00:00",
+  "mode": "laboratori",
+  "objectiu": "lab",
+  "observacions": {
+    "base_dades": {
+      "escriptura_cataleg": {
+        "estat": 401,
+        "evidencia": 14
+      },
+      "lectura_arrel": {
+        "claus": [],
+        "estat": 401,
+        "evidencia": 13
+      }
+    },
+    "capcaleres_seguretat": {
+      "content-security-policy": "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self' http://127.0.0.1:9000 http://127.0.0.1:9099; frame-ancestors 'none'; base-uri 'self'; object-src 'none'",
+      "evidencia": 1,
+      "referrer-policy": "no-referrer",
+      "strict-transport-security": null,
+      "x-content-type-options": "nosniff",
+      "x-frame-options": null
+    },
+    "config_firebase": {
+      "apiKey_present": true,
+      "authDomain": "demo-glassbox.firebaseapp.com",
+      "databaseURL": "https://demo-glassbox.firebaseio.com",
+      "evidencia": 7,
+      "projectId": "demo-glassbox"
+    },
+    "enllacos_externs": [
+      {
+        "pagina": "http://127.0.0.1:5000/",
+        "url": "https://social.example.org/ceramicariera"
+      }
+    ],
+    "pagines": [
+      {
+        "estat": 200,
+        "evidencia": 1,
+        "url": "http://127.0.0.1:5000/"
+      },
+      {
+        "estat": 200,
+        "evidencia": 10,
+        "url": "http://127.0.0.1:5000/admin/"
+      }
+    ],
+    "patrons_js": [],
+    "recursos_externs": [],
+    "rutes_comunes": [
+      {
+        "estat": 404,
+        "evidencia": 2,
+        "igual_que_portada": false,
+        "ruta": "/robots.txt"
+      },
+      {
+        "estat": 404,
+        "evidencia": 3,
+        "igual_que_portada": false,
+        "ruta": "/sitemap.xml"
+      },
+      {
+        "estat": 404,
+        "evidencia": 4,
+        "igual_que_portada": false,
+        "ruta": "/admin.html"
+      },
+      {
+        "estat": 301,
+        "evidencia": 5,
+        "igual_que_portada": false,
+        "ruta": "/admin"
+      },
+      {
+        "estat": 404,
+        "evidencia": 6,
+        "igual_que_portada": false,
+        "ruta": "/login.html"
+      },
+      {
+        "estat": 200,
+        "evidencia": 7,
+        "igual_que_portada": false,
+        "ruta": "/__/firebase/init.json"
+      },
+      {
+        "estat": 404,
+        "evidencia": 8,
+        "igual_que_portada": false,
+        "ruta": "/firebase.json"
+      },
+      {
+        "estat": 404,
+        "evidencia": 9,
+        "igual_que_portada": false,
+        "ruta": "/database.rules.json"
+      }
+    ],
+    "scripts": [
+      "http://127.0.0.1:5000/js/app.js",
+      "http://127.0.0.1:5000/admin/admin.js"
+    ]
+  },
+  "registre": "evidencies\\lab_escenari-d_20261217-164849.jsonl",
+  "vectors": [],
+  "versio": "0.1",
+  "web": "http://127.0.0.1:5000"
+}
