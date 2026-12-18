@@ -1,8 +1,8 @@
 # Escenaris nous per validar el motor (E4)
 
 Resposta al comentari de l'E3: validar GlassBox amb escenaris que **no** s'han fet
-servir per definir els detectors. Els detectors estan congelats des del commit
-`a8f755b` (estat de l'E3) i no es toquen en aquesta validació.
+servir per definir els detectors. Els detectors són els de l'E3 i no es toquen en
+aquesta validació.
 
 Aquest fitxer i la llista de referència (`referencia.json`) es pugen al
 repositori **abans** d'executar GlassBox sobre aquests escenaris. La referència

@@ -73,7 +73,7 @@ python lab\resum_validacio.py
 Resultat (17/12/2026): 19 de 21 decisions correctes. Un fals negatiu a B
 (l'escriptura anònima a `/productes`, perquè la prova d'escriptura només mira
 `/cataleg`) i un fals positiu a C (`innerHTML` amb text fix). Els detectors no
-s'han modificat (són els del commit `a8f755b`); la correcció és la tasca T09.
+s'han modificat (són els de l'E3); la correcció és la tasca T09.
 
 ## Abast del projecte
 

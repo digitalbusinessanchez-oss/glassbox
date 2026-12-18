@@ -11,7 +11,7 @@ Les dades i els registres de cada execució són a `dades/`.
 | EV04 | EV04_escenari-d.png, dades/resultats_lab_escenari-d.json | Escenari D (ben configurat): cap vector i cap fals positiu |
 | EV05 | EV05_resum_validacio.png, dades/resum_validacio.json | Resum: 19 de 21 decisions correctes i cadenes de hash correctes |
 | EV06 | EV06_pytest.png | 24 proves automàtiques correctes |
-| EV07 | historial_git.txt | La referència (commit e08caf6, 16:40) és anterior als resultats (16:47-16:49) |
+| EV07 | historial_git.txt | Còpia de l'historial del repositori original: la referència (16:40) es va pujar abans de generar els resultats (16:47-16:49) |
 | - | registre_execucio.txt | Transcripció de PowerShell de tota l'execució (sense la capçalera amb les dades de l'equip) |
 
 Els usuaris de prova de la comprovació de permisos es creen a l'emulador amb
