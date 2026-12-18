@@ -1,0 +1,13 @@
+{
+  "cataleg": {
+    "p001": { "nom": "Dau de 20 cares metàl·lic", "preu": 12.5, "imatge": "/img/dau-d20.svg" },
+    "p002": { "nom": "Baralla de cartes col·leccionables", "preu": 4.95, "imatge": "/img/cartes.svg" },
+    "p003": { "nom": "Clauer edició limitada", "preu": 6, "imatge": "/img/clauer.svg" }
+  },
+  "events": {
+    "e001": { "titol": "Torneig de cartes", "data": "2026-12-12" }
+  },
+  "admins": {
+    "admin-lab-1": true
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "vulnerable": [
+    "escriptura_anonima",
+    "lectura_arrel_anonima",
+    "sink_innerhtml",
+    "login_contrasenya",
+    "sense_csp",
+    "imatges_externes",
+    "fonts_externes"
+  ],
+  "endurida": [],
+  "escenari-b": [
+    "escriptura_anonima",
+    "lectura_arrel_anonima",
+    "sink_innerhtml",
+    "login_contrasenya",
+    "sense_csp",
+    "imatges_externes"
+  ],
+  "escenari-c": [
+    "fonts_externes"
+  ],
+  "escenari-d": []
+}

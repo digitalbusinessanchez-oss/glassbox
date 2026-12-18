@@ -1,0 +1,11 @@
+{
+  "database": { "rules": "rules/database.escenari-b.json" },
+  "hosting": { "public": "public-escenari-b" },
+  "emulators": {
+    "auth": { "host": "127.0.0.1", "port": 9099 },
+    "database": { "host": "127.0.0.1", "port": 9000 },
+    "hosting": { "host": "127.0.0.1", "port": 5000 },
+    "ui": { "host": "127.0.0.1", "enabled": true, "port": 4000 },
+    "singleProjectMode": true
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "database": {
+    "rules": "rules/database.vulnerable.json"
+  },
+  "hosting": {
+    "public": "public-vuln"
+  },
+  "emulators": {
+    "auth": {
+      "host": "127.0.0.1",
+      "port": 9099
+    },
+    "database": {
+      "host": "127.0.0.1",
+      "port": 9000
+    },
+    "hosting": {
+      "host": "127.0.0.1",
+      "port": 5000
+    },
+    "ui": {
+      "host": "127.0.0.1",
+      "enabled": true,
+      "port": 4000
+    },
+    "singleProjectMode": true
+  }
+}

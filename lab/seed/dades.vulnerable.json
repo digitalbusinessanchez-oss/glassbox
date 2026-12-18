@@ -1,0 +1,28 @@
+{
+  "cataleg": {
+    "p001": {
+      "nom": "Dau de 20 cares metàl·lic",
+      "preu": 12.5,
+      "imatge": "https://cdn.example.net/productes/dau-d20.jpg"
+    },
+    "p002": {
+      "nom": "Baralla de cartes col·leccionables",
+      "preu": 4.95,
+      "imatge": "https://fotos.example.com/cartes/sobre.jpg"
+    },
+    "p003": {
+      "nom": "Clauer <mark>edició limitada</mark>",
+      "preu": 6,
+      "imatge": "https://cdn.example.net/productes/clauer.jpg"
+    }
+  },
+  "events": {
+    "e001": {
+      "titol": "Torneig de cartes",
+      "data": "2026-12-12"
+    }
+  },
+  "admins": {
+    "admin-lab-1": true
+  }
+}

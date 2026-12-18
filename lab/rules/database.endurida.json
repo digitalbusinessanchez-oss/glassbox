@@ -1,0 +1,19 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "cataleg": {
+      ".read": true,
+      "$producte": {
+        ".write": "auth != null && root.child('admins').child(auth.uid).exists()",
+        ".validate": "newData.hasChildren(['nom', 'preu']) || !newData.exists()",
+        "nom": { ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 100" },
+        "preu": { ".validate": "newData.isNumber() && newData.val() > 0 && newData.val() < 10000" },
+        "imatge": { ".validate": "newData.isString() && newData.val().beginsWith('/img/')" },
+        "$altre": { ".validate": false }
+      }
+    },
+    "events": { ".read": true },
+    "admins": { ".read": false }
+  }
+}

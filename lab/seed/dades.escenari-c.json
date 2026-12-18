@@ -1,0 +1,8 @@
+{
+  "cataleg": {
+    "l01": { "nom": "Llibreta de tapa dura", "preu": 7.5 },
+    "l02": { "nom": "Joc de retoladors", "preu": 12 },
+    "l03": { "nom": "Agenda 2027", "preu": 15.9 }
+  },
+  "admins": { "admin-c": true }
+}

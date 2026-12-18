@@ -1,0 +1,17 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "cataleg": {
+      ".read": true,
+      "$peca": {
+        ".write": "auth != null && root.child('rols').child('admins').child(auth.uid).exists()",
+        ".validate": "newData.hasChildren(['nom', 'preu']) || !newData.exists()",
+        "nom": { ".validate": "newData.isString() && newData.val().length <= 80" },
+        "preu": { ".validate": "newData.isNumber() && newData.val() > 0" },
+        "$altre": { ".validate": false }
+      }
+    },
+    "rols": { ".read": false }
+  }
+}

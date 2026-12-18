@@ -1,0 +1,13 @@
+.venv/
+.eines/
+__pycache__/
+.pytest_cache/
+*.log
+lab/emulador.pid
+sortida/*
+!sortida/.gitkeep
+evidencies/*
+!evidencies/.gitkeep
+!evidencies/E3/
+!evidencies/E4/
+video/

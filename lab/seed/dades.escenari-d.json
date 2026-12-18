@@ -1,0 +1,8 @@
+{
+  "cataleg": {
+    "c01": { "nom": "Tassa esmaltada", "preu": 18 },
+    "c02": { "nom": "Plat de postres", "preu": 14.5 },
+    "c03": { "nom": "Gerro petit", "preu": 26 }
+  },
+  "rols": { "admins": { "admin-d": true } }
+}

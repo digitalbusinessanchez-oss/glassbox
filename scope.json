@@ -1,0 +1,17 @@
+{
+  "llista_blanca": ["127.0.0.1", "localhost"],
+  "objectius": {
+    "lab": {
+      "mode": "laboratori",
+      "web": "http://127.0.0.1:5000",
+      "db": "http://127.0.0.1:9000",
+      "db_ns": "demo-glassbox-default-rtdb",
+      "peticions_per_segon": 5
+    },
+    "botiga": {
+      "mode": "produccio",
+      "web": "https://DOMINI-DE-LA-BOTIGA",
+      "peticions_per_segon": 1
+    }
+  }
+}

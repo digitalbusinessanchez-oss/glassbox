@@ -1,0 +1,11 @@
+{
+  "productes": {
+    "j01": { "titol": "Joc cooperatiu de l'illa", "preu": 24.9 },
+    "j02": { "titol": "Cartes de colors", "preu": 9.5 },
+    "j03": { "titol": "Estratègia medieval", "preu": 39 }
+  },
+  "comandes": {
+    "c01": { "producte": "j02", "quantitat": 1 }
+  },
+  "config": { "botiga": "Jocs de Taula Montseny (laboratori)" }
+}

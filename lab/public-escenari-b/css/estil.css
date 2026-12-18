@@ -1,0 +1,8 @@
+body { font-family: Georgia, serif; margin: 0 auto; max-width: 860px; padding: 1rem; color: #2b2b2b; }
+header { display: flex; align-items: center; gap: 1rem; border-bottom: 2px solid #6b4f2a; }
+.logo { width: 64px; height: 64px; background: #eee; }
+nav a { margin-right: .8rem; color: #6b4f2a; }
+nav a.actiu { font-weight: bold; }
+.destacat { width: 100%; height: 200px; background: #eee; }
+#llista li { margin: .5rem 0; }
+footer { margin-top: 2rem; font-size: .9rem; }
